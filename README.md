@@ -10,14 +10,14 @@
 
 [![Latest Release](https://img.shields.io/github/v/release/happybear1015/desk-oasis?style=flat-square&labelColor=09090b&color=38bdf8&label=Release)](https://github.com/happybear1015/desk-oasis/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/happybear1015/desk-oasis/total?style=flat-square&labelColor=09090b&color=818cf8&label=Downloads)](https://github.com/happybear1015/desk-oasis/releases)
-[![Platform](https://img.shields.io/badge/Platform-Windows%20%2B%20macOS-18181b?style=flat-square&labelColor=09090b)](https://oasis.goodtools.top)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-18181b?style=flat-square&labelColor=09090b)](https://oasis.goodtools.top)
 [![Edition](https://img.shields.io/badge/Starter-Free%20Forever-10b981?style=flat-square&labelColor=09090b)](#版本与权益)
 
 <br />
 
 ### [国内高速直连下载（官网推荐）](https://oasis.goodtools.top) &nbsp;·&nbsp; [GitHub Releases 下载](https://github.com/happybear1015/desk-oasis/releases/latest)
 
-<sub>Windows 10/11 · macOS 11+（Apple Silicon / Intel）· 零广告零捆绑</sub>
+<sub>首次安装如遇 Windows SmartScreen 提示，点击「更多信息 → 仍要运行」即可 · 零广告零捆绑</sub>
 
 <br />
 
@@ -25,8 +25,7 @@
 
 <br />
 
-[下载与安装](#下载与安装) &nbsp;·&nbsp;
-[8 套 3D 微景观](#8-套-3d-微景观鱼缸) &nbsp;·&nbsp;
+[9 套 3D 微景观](#9-套-3d-微景观鱼缸) &nbsp;·&nbsp;
 [11 款精雕主鱼](#11-款精雕主鱼图鉴) &nbsp;·&nbsp;
 [桌面漫游与壁纸屏保](#三种桌面形态) &nbsp;·&nbsp;
 [好友串门与手机伴侣](#好友串门与手机伴侣)
@@ -37,37 +36,31 @@
 
 ---
 
-## 下载与安装
-
-请根据系统选择对应安装包（均可在 [Releases 最新版](https://github.com/happybear1015/desk-oasis/releases/latest) 获取，国内用户推荐官网高速直连）：
-
-| 系统 | 安装包 | 说明 |
-| :--- | :--- | :--- |
-| **Windows 10 / 11** | `DeskOasis-Setup-*.exe` | NSIS 安装向导，可自定义安装目录；国内用户可从官网直连下载 |
-| **macOS 11+（Apple Silicon / M 系列）** | `DeskOasis-*-arm64.dmg` | 已用 Apple Developer ID 签名并通过 Apple 公证（Notarization） |
-| **macOS 11+（Intel）** | `DeskOasis-*-x64.dmg` | 同上，已签名公证，支持 Gatekeeper 校验 |
-
-**Windows 首次安装**：如遇 SmartScreen 提示「Windows 已保护你的电脑」，点击「更多信息 → 仍要运行」即可。
-
-**macOS 首次打开**：
-1. 下载对应架构的 `.dmg`，双击挂载后把 DeskOasis 拖入「应用程序」；
-2. 首次打开时若提示「无法打开，因为来自身份不明的开发者」，请到 **系统设置 → 隐私与安全性** 中点击「仍要打开」；已签名公证的版本通常直接双击即可运行；
-3. 如下载的是 `.zip` 分发包且被系统隔离，可在「终端」执行 `xattr -d com.apple.quarantine /Applications/DeskOasis.app` 清除隔离属性。
-
-> macOS 版功能与 Windows 版一致：无边框透明鱼缸、桌面漫游、动态壁纸、无边屏保、鱼友串门与局域网手机伴侣均可用。
-
----
-
 ## 设计与体验亮点
 
 - **超白无框玻璃与点击穿透**：无标题栏、不占任务栏，透明区域直接穿透点击背后的编辑器或文档；支持光线亮度与窗口透明度无级滑块调节，按 `Ctrl + Alt + M` 一键隐身。
-- **潮玩微景 + 自然水景双系列**：内置 8 套 3D 立体微景观与 11 款高细分曲面丝绸鱼鳍主鱼（**原生溪流**、**幻彩珍珠礁**、**丹霞琉金**、**珊瑚小丑鱼**永久免费内置）。
+- **潮玩微景 + 自然水景双系列**：内置 9 套 3D 立体微景观与 11 款高细分曲面丝绸鱼鳍主鱼（**原生溪流**、**幻彩珍珠礁**、**霓虹光绘**、**丹霞琉金**、**珊瑚小丑鱼**永久免费内置）。
 - **一缸一主鱼代表你自己**：平时鱼缸内由 1 条主鱼与伴游灯鱼群组成；去好友家串门或放出来逛桌面时，均由你的专属主鱼实时同步出镜。
 - **极简原生三级右键菜单**：投喂、擦缸、切换造景鱼皮、好友串门、手机扫码与个人中心全部就地展开，零弹窗打扰。
 
 ---
 
-## 8 套 3D 微景观鱼缸
+## 9 套 3D 微景观鱼缸
+
+### 霓虹光绘（1 套 · 新）
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./assets/theme-neon.png" alt="霓虹光绘" width="100%" /><br />
+      <b>霓虹光绘</b> · <code>免费内置</code><br />
+      <sub>黑晶方缸 · 单线条霓虹线稿 · 主角可换小鱼 / 海马 / 螃蟹 / 水母 / 海龟</sub>
+    </td>
+    <td align="center" width="50%">
+      <sub>切到「霓虹光绘」后，在控制台造景页顶部选择主角。<br />来串门的好友也会变成各自选的线稿生物。</sub>
+    </td>
+  </tr>
+</table>
 
 ### 潮玩艺术微景系列（4 套）
 
@@ -170,8 +163,8 @@
 
 | 版本方案 | 包含权益 |
 | :--- | :--- |
-| **基础版（永久免费）** | 原生溪流 + 幻彩珍珠礁 + 丹霞琉金 + 珊瑚小丑鱼 + 桌面漫游（每日 10 分钟）+ 鱼友串门 + 手机伴侣 |
-| **PRO 终身通行证** | 全部 8 套 3D 造景 + 全部 11 款主鱼皮肤 + 桌面漫游不限时 + 动态壁纸与巨幕屏保 |
+| **基础版（永久免费）** | 原生溪流 + 幻彩珍珠礁 + 霓虹光绘 + 丹霞琉金 + 珊瑚小丑鱼 + 桌面漫游（每日 10 分钟）+ 鱼友串门 + 手机伴侣 |
+| **PRO 终身通行证** | 全部 9 套 3D 造景 + 全部 11 款主鱼皮肤 + 桌面漫游不限时 + 动态壁纸与巨幕屏保 |
 | **单品按需解锁** | 任选单套造景 / 单款主鱼皮肤 / 桌面漫游不限时 / 壁纸屏保 |
 
 ---
@@ -184,11 +177,8 @@
 | **左键轻点** | 敲击玻璃唤鱼 / 点击好友鱼发水泡 / 漫游时点主鱼变回鱼缸 |
 | **Ctrl + 滚轮** | 快速缩放鱼缸尺寸 |
 | **右键鱼缸 / 托盘图标** | 展开三级快捷菜单（光线亮度、透明度、漫游鱼大小、造景鱼皮） |
-| **`Ctrl + Alt + M`**（macOS：`Cmd + Option + M`） | 一键隐藏 / 唤出鱼缸 |
-| **`Ctrl + Alt + W`**（macOS：`Cmd + Option + W`） | 快速退出桌面动态壁纸 |
-| **`Ctrl + Alt + L`**（macOS：`Cmd + Option + L`） | 一键进入锁屏 / 屏保 |
-
-<sub>macOS 上 `Ctrl` / `Alt` 对应 `Cmd` / `Option`。</sub>
+| **`Ctrl + Alt + M`** | 一键隐藏 / 唤出鱼缸 |
+| **`Ctrl + Alt + W`** | 快速退出桌面动态壁纸 |
 
 ---
 
