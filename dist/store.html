@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>造景商城 · 桌面生态</title>
+  <style>
+    .tabs {
+      display: flex;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 8.5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      box-shadow: var(--rim-well);
+    }
+    .tab {
+      flex: 1;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 6px 0;
+      font-size: 12px;
+      font-weight: 500;
+      background: transparent;
+      color: var(--muted);
+      position: relative;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .tab:hover { color: var(--fg-secondary); }
+    .tab.on {
+      background: #21242d;
+      border-color: rgba(255, 255, 255, 0.1);
+      color: var(--fg);
+      font-weight: 600;
+      box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .tab i {
+      position: absolute;
+      top: 5px;
+      right: 12px;
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: var(--brass);
+    }
+
+    .pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 2px;
+    }
+
+    .bundle {
+      border-radius: 10px;
+      padding: 12px 14px;
+      background:
+        radial-gradient(120% 90% at 0% 0%, rgba(213, 190, 151, 0.14) 0%, transparent 65%),
+        linear-gradient(180deg, #1b1d25 0%, #14161c 100%);
+      border: 1px solid rgba(213, 190, 151, 0.34);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 241, 214, 0.14);
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .bundle b {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: block;
+      color: var(--brass-bright);
+      margin-bottom: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .bundle span {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .theme {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #15171d;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .theme:hover { border-color: var(--border-strong); background: #181a21; }
+    .theme.on {
+      border-color: rgba(213, 190, 151, 0.56);
+      box-shadow: 0 0 0 1px rgba(213, 190, 151, 0.16), var(--shadow-card);
+    }
+    .theme img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--bg-well);
+      display: block;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .theme .body {
+      padding: 9px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .theme .name {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 560;
+      color: var(--fg);
+    }
+    .theme .desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.42;
+      flex: 1;
+    }
+    .theme .row .btn { flex: 1; }
+
+    .skin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+    .skin-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0;
+      overflow: hidden;
+      background: #15171d;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .skin-card:hover { border-color: var(--border-strong); background: #181a21; }
+    .skin-card.on {
+      border-color: rgba(213, 190, 151, 0.56);
+      box-shadow: 0 0 0 1px rgba(213, 190, 151, 0.16), var(--shadow-card);
+    }
+    .skin-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9.5;
+      object-fit: cover;
+      background: var(--bg-well);
+      display: block;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .skin-card > :not(img) { margin: 0 10px; }
+    .skin-card > .row { margin-bottom: 10px; margin-top: 2px; }
+    .skin-card .name {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 560;
+      color: var(--fg);
+      margin-top: 4px;
+    }
+    .skin-card .desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+      flex: 1;
+    }
+    .skin-card .row .btn { flex: 1; }
+
+    .sec-head {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--fg-secondary);
+      margin: 4px 0 -2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #15171d;
+      box-shadow: var(--shadow-card);
+    }
+    .box h4 {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .friend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+    }
+    .friend .who { flex: 1; min-width: 0; }
+    .friend .who b { font-size: 12.5px; font-weight: 560; display: block; color: var(--fg); }
+    .friend .who span { font-size: 11px; color: var(--muted); }
+
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #4b4f5c; flex: none; }
+    .dot.on { background: var(--live); box-shadow: 0 0 0 2px rgba(88, 194, 148, 0.16); }
+
+    label.check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--fg-secondary);
+      cursor: pointer;
+    }
+    a.link {
+      color: var(--muted);
+      font-size: 11.5px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a.link:hover { color: var(--fg); }
+
+    .chat-box { display: flex; flex-direction: column; gap: 6px; }
+    .chat-msgs {
+      max-height: 130px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      border-radius: 7.5px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+    }
+    .chat-msg {
+      max-width: 82%;
+      padding: 5.5px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.42;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--fg);
+      align-self: flex-start;
+    }
+    .chat-msg.me {
+      align-self: flex-end;
+      background: var(--primary);
+      border-color: #ffffff;
+      color: var(--primary-fg);
+      font-weight: 500;
+    }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  </style>
+  <script type="module" crossorigin src="./assets/store-DRPForCb.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/catalog-Bya7yDGl.js">
+  <link rel="stylesheet" crossorigin href="./assets/dialog-CE4_uG3q.css">
+</head>
+<body>
+  <div class="card">
+    <div class="head">
+      <img class="mark" src="./icons/mark.svg" alt="">
+      <span class="title">桌面生态</span>
+      <button class="close" id="closeBtn" title="关闭" aria-label="关闭">✕</button>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-tab="shop">造景与鱼皮</button>
+      <button class="tab" data-tab="friends">鱼友串门<i id="reqDot" hidden></i></button>
+      <button class="tab" data-tab="me">账号与隐私</button>
+    </div>
+
+    <div class="pane scroll" data-pane="shop">
+      <div class="bundle" id="bundleBox">
+        <div class="grow"><b id="bundleTitle"></b><span id="bundleSub"></span></div>
+        <button class="btn" id="bundleBtn"></button>
+      </div>
+      <div class="sec-head"><span>3D 生态造景</span><span class="sub">支持免费试看 15 秒</span></div>
+      <div class="grid" id="themeGrid"></div>
+      <div class="sec-head"><span>精雕主鱼皮肤</span><span class="sub">支持免费试穿 15 秒</span></div>
+      <div class="skin-grid" id="skinGrid"></div>
+      <div class="box" id="screensaverBox"></div>
+      <div class="box">
+        <h4>兑换码激活</h4>
+        <div class="row">
+          <input class="grow" type="text" id="codeInput" placeholder="OASIS-XXX-XXXX-XXXX-XXXX" maxlength="40" spellcheck="false">
+          <button class="btn" id="redeemBtn">兑换</button>
+        </div>
+        <div class="sub">用户 ID：<code id="uidInline"></code></div>
+      </div>
+    </div>
+
+    <div class="pane scroll" data-pane="friends" hidden>
+      <div class="box">
+        <div class="row"><span class="sub">我的 ID</span><code id="myCode"></code><button class="btn small ghost" id="copyCode">复制</button><button class="btn small ghost" id="copyInvite">邀请语</button></div>
+        <div class="row">
+          <input class="grow" type="text" id="friendInput" placeholder="输入好友 ID (DO-XXXXXX)" maxlength="15" spellcheck="false">
+          <button class="btn" id="addFriendBtn">添加</button>
+        </div>
+      </div>
+      <div class="box" id="reqBox" hidden><h4>新的鱼友申请</h4><div id="reqList"></div></div>
+      <div class="box"><div class="row" style="justify-content:space-between;align-items:center;"><h4 id="friendTitle">鱼友</h4><button class="btn small ghost" id="peekVisitBtn" hidden>看看 TA 的缸</button></div><div id="friendList" style="display:flex;flex-direction:column;gap:6px;"></div></div>
+      <div class="box chat-box" id="chatBox" hidden>
+        <div class="row" style="justify-content:space-between;align-items:center;">
+          <h4 id="chatTitle">水泡聊天</h4>
+          <button class="btn small ghost" id="closeChatBtn">收起</button>
+        </div>
+        <div class="chat-msgs scroll" id="chatMsgs"></div>
+        <div class="quick-row">
+          <button class="btn small ghost" data-kind="poke">戳一戳</button>
+          <button class="btn small ghost" data-kind="feed">帮喂鱼</button>
+          <button class="btn small ghost" data-kind="clean">帮擦缸</button>
+          <button class="btn small ghost" data-kind="heart">送气泡</button>
+          <button class="btn small ghost" data-kind="plane">纸飞机</button>
+        </div>
+        <div class="row">
+          <input class="grow" type="text" id="chatInput" placeholder="限 20 字内…" maxlength="20">
+          <button class="btn small" id="chatSendBtn">发送</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pane scroll" data-pane="me" hidden>
+      <div class="box">
+        <h4>我的资料</h4>
+        <div class="row"><span class="sub">用户 ID</span><code id="uid"></code><button class="btn small ghost" id="copyUid">复制</button></div>
+        <input type="text" id="nickInput" placeholder="昵称（鱼友可见）" maxlength="16">
+        <select id="breedInput" aria-label="主鱼形象与串门皮肤">
+          <option value="goldfish">我的主鱼：丹霞琉金</option>
+        </select>
+        <input type="text" id="accountInput" placeholder="联系方式（选填，换机找回辅助）" maxlength="48">
+        <button class="btn" id="saveProfile">保存</button>
+      </div>
+      <div class="box">
+        <h4>换机恢复码</h4>
+        <div class="row">
+          <button class="btn small ghost" id="copyRecoveryBtn">复制恢复码</button>
+          <input class="grow" type="text" id="recoveryInput" placeholder="粘贴 DO-RECOVERY-…" spellcheck="false">
+          <button class="btn small" id="importRecoveryBtn">导入</button>
+        </div>
+      </div>
+      <div class="box">
+        <h4>隐私设置</h4>
+        <label class="check"><input type="checkbox" id="allowReq"> 允许通过 ID 加我好友</label>
+        <label class="check"><input type="checkbox" id="cloudOn"> 开启云同步（权益找回与串门）</label>
+        <div class="row"><button class="btn small danger" id="deleteCloud">清除云端数据</button><a class="link" id="siteLink">官网与隐私说明</a></div>
+      </div>
+      <div class="sub" id="verText"></div>
+    </div>
+
+    <div class="tip" id="tip"></div>
+  </div>
+</body>
+</html>

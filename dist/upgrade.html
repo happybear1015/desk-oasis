@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>升级方案 · 桌面生态</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: transparent;
+      font-family: var(--oasis-font);
+      color: var(--fg);
+      overflow: hidden;
+      user-select: none;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      width: 100%; height: 100%;
+      border-radius: 16px;
+      background:
+        radial-gradient(85% 50% at 50% 0%, rgba(255, 255, 255, 0.038) 0%, transparent 68%),
+        linear-gradient(180deg, #14161c 0%, #0f1014 100%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-shell);
+      display: flex;
+      flex-direction: row;
+      position: relative;
+      overflow: hidden;
+    }
+    .main-pane {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* 右侧嵌入式收银台（矿物深灰抽屉） */
+    .pay-drawer {
+      width: 264px;
+      flex: none;
+      border-left: 1px solid var(--border);
+      background: #0c0d11;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 20px;
+      gap: 11px;
+      position: relative;
+      text-align: center;
+    }
+    .pay-drawer[hidden] { display: none; }
+    .pay-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 25px;
+      height: 25px;
+      border-radius: 6.5px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.13s ease, color 0.13s ease;
+    }
+    .pay-close:hover { background: rgba(255, 255, 255, 0.09); color: var(--fg); }
+    .pay-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #82b4f8;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(96, 165, 250, 0.24);
+      padding: 2.5px 9px;
+      border-radius: 5px;
+    }
+    .pay-sku {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--fg-secondary);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pay-amount {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--fg);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .qr-wrap {
+      width: 208px;
+      height: 208px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 8px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-wrap iframe {
+      width: 192px;
+      height: 192px;
+      border: none;
+      display: block;
+      background: #ffffff;
+    }
+    .qr-loading {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: #52525b;
+      background: #ffffff;
+    }
+    .qr-loading[hidden] { display: none; }
+    .pay-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .pay-alt {
+      border: none;
+      background: transparent;
+      color: var(--subtle);
+      font-size: 11.5px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.13s ease;
+    }
+    .pay-alt:hover { color: var(--fg); }
+
+    /* 顶部极简编辑感标题栏 */
+    .header {
+      position: relative;
+      padding: 24px 32px 16px;
+      text-align: center;
+      -webkit-app-region: drag;
+    }
+    .header h1 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--fg);
+      line-height: 1.25;
+    }
+    .header p {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .close-btn {
+      -webkit-app-region: no-drag;
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 26px;
+      height: 26px;
+      border-radius: 6.5px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      box-shadow: var(--rim-card);
+      color: var(--muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-strong);
+      color: var(--fg);
+    }
+    .close-btn svg {
+      width: 12px; height: 12px;
+      stroke: currentColor; stroke-width: 1.8; fill: none;
+      stroke-linecap: round;
+    }
+
+    /* 双栏买断方案对照卡 */
+    .grid {
+      flex: 1;
+      padding: 2px 26px 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .plan {
+      border-radius: 13px;
+      padding: 20px 22px 18px;
+      background: #15171d;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.16s ease;
+    }
+    .plan.pro {
+      background:
+        radial-gradient(120% 85% at 50% 0%, rgba(213, 190, 151, 0.12) 0%, rgba(23, 25, 32, 0) 62%),
+        linear-gradient(180deg, #1a1c24 0%, #14161c 100%);
+      border-color: rgba(213, 190, 151, 0.38);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 241, 214, 0.16);
+    }
+
+    .plan-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 24px;
+    }
+    .plan-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .plan-name span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .plan-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 5.5px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      flex: none;
+    }
+    .pill {
+      flex: none;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2.5px 8px;
+      border-radius: 4.5px;
+      background: var(--brass-bg);
+      border: 1px solid var(--brass-border);
+      color: var(--brass-bright);
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .price-block {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      min-height: 38px;
+    }
+    .price-currency {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .price-num {
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      color: var(--fg);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .price-unit {
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: 3px;
+    }
+    .price-strike {
+      font-size: 12.5px;
+      color: var(--subtle);
+      text-decoration: line-through;
+      margin-left: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cta {
+      width: 100%;
+      height: 38px;
+      border-radius: 8.5px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.045);
+      box-shadow: var(--rim-card);
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease, opacity 0.14s ease;
+    }
+    .cta:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .cta.primary {
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(180deg, #fafafb 0%, #e4e5ea 100%);
+      color: var(--primary-fg);
+      box-shadow: var(--shadow-key), 0 4px 14px rgba(0, 0, 0, 0.34);
+    }
+    .cta.primary:hover:not(:disabled) {
+      background: #ffffff;
+    }
+    .cta:active:not(:disabled) {
+      transform: translateY(0.5px) scale(0.99);
+    }
+    .cta:disabled {
+      opacity: 0.42;
+      cursor: default;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+    }
+    .plan.pro .divider {
+      background: rgba(213, 190, 151, 0.16);
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8.5px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--fg-secondary);
+    }
+    .features li.muted-item {
+      color: var(--muted);
+    }
+    .features li.strong {
+      color: var(--fg);
+      font-weight: 550;
+    }
+    .chk {
+      width: 14px;
+      height: 14px;
+      margin-top: 2px;
+      flex: none;
+      stroke: var(--subtle);
+      stroke-width: 1.9;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .plan.pro .chk {
+      stroke: var(--brass);
+    }
+
+    /* 底部极简兑换码栏 */
+    .footer {
+      padding: 0 26px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 34px;
+    }
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.18);
+      text-underline-offset: 3px;
+      transition: color 0.14s ease, text-decoration-color 0.14s ease;
+    }
+    .link-btn:hover {
+      color: var(--fg);
+      text-decoration-color: rgba(255, 255, 255, 0.5);
+    }
+    .redeem-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .redeem-box[hidden] { display: none; }
+    .redeem-box input {
+      width: 224px;
+      height: 31px;
+      padding: 0 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-well);
+      box-shadow: var(--rim-well);
+      color: var(--fg);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      outline: none;
+    }
+    .redeem-box input::placeholder { font-family: var(--oasis-font); color: var(--subtle); }
+    .redeem-box input:focus { border-color: var(--border-focus); }
+    .redeem-box button {
+      height: 31px;
+      padding: 0 14px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(180deg, #fafafb 0%, #e4e5ea 100%);
+      box-shadow: var(--shadow-key);
+      color: var(--primary-fg);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tip {
+      font-size: 12px;
+      color: var(--brass-bright);
+    }
+    .tip.ok { color: var(--live); }
+    .tip.bad { color: #f29b96; }
+    .tip:empty { display: none; }
+  </style>
+  <script type="module" crossorigin src="./assets/upgrade-R-IH9UCo.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/catalog-Bya7yDGl.js">
+  <link rel="modulepreload" crossorigin href="./assets/safe-url-_VCrUjhZ.js">
+  <link rel="stylesheet" crossorigin href="./assets/tokens-BmBbRgA0.css">
+</head>
+<body>
+  <div class="shell">
+    <div class="main-pane">
+      <header class="header">
+        <h1 id="pageTitle">升级桌面生态</h1>
+        <p id="pageSub">一次买断，永久有效，无任何月费订阅</p>
+        <button class="close-btn" id="closeBtn" title="关闭" aria-label="关闭">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <main class="grid" id="planGrid"></main>
+
+      <footer class="footer">
+        <button class="link-btn" id="redeemToggle">使用兑换码激活</button>
+        <div class="redeem-box" id="redeemBox" hidden>
+          <input type="text" id="redeemIn" placeholder="输入兑换码" maxlength="40" spellcheck="false">
+          <button type="button" id="redeemBtn">激活</button>
+        </div>
+        <span class="tip" id="statusTip"></span>
+      </footer>
+    </div>
+
+    <aside class="pay-drawer" id="payDrawer" hidden>
+      <button class="pay-close" id="payCloseBtn" title="收起扫码" aria-label="收起扫码">✕</button>
+      <span class="pay-badge">支付宝扫码付款</span>
+      <div class="pay-sku" id="paySkuName"></div>
+      <div class="pay-amount" id="payAmount"></div>
+      <div class="qr-wrap">
+        <div class="qr-loading" id="qrLoading">正在生成二维码…</div>
+        <iframe id="payQrFrame" scrolling="no" frameborder="0" referrerpolicy="no-referrer"></iframe>
+      </div>
+      <div class="pay-hint">打开手机支付宝扫一扫<br>付款后自动解锁，无需手动刷新</div>
+      <button type="button" class="pay-alt" id="payOpenBrowser">无法扫码？在浏览器打开</button>
+    </aside>
+  </div>
+
+</body>
+</html>
