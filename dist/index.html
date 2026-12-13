@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c1f29">
+  <meta name="description" content="桌面生态 DeskOasis：让电脑桌面拥有一片会呼吸的 3D 微缩水世界。支持桌角无框透明水晶缸、小鱼跃出屏幕漫游、满幅动态壁纸、大时钟锁屏、玻璃镌刻与异地双人共养（Windows & macOS）。">
+  <meta property="og:title" content="桌面生态 · DeskOasis — 让桌面拥有一片自己的水世界">
+  <meta property="og:description" content="一座会游动、会呼吸、陪伴你专注工作的无框 3D 生态鱼缸。打开网页即可直接点击喂鱼体验。">
+  <link rel="icon" href="./icons/mark.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <title>桌面生态 DeskOasis — 让桌面，拥有一片自己的水世界</title>
+  <script type="module" crossorigin src="./assets/index-s2c_6i2m.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/catalog-zvLgCeLp.js">
+  <link rel="modulepreload" crossorigin href="./assets/safe-url-_VCrUjhZ.js">
+  <link rel="modulepreload" crossorigin href="./assets/mode-screensaver-Cbz4L2t3.js">
+  <link rel="stylesheet" crossorigin href="./assets/site-BqJxAtYV.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="nav container">
+      <a class="brand" href="#top">
+        <img src="./icons/mark.svg" alt="" width="28" height="28">
+        <span>桌面生态</span>
+        <span class="brand-en">DeskOasis</span>
+      </a>
+      <div class="links">
+        <a href="#worlds">九大水世界</a>
+        <a href="#modes">空间四态</a>
+        <a href="#creatures">鱼群与镌刻</a>
+        <a href="#editions">版本对比</a>
+        <a href="#faq">常见问答</a>
+      </div>
+      <div class="nav-right">
+        <a class="icon-link" id="navRepoLink" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        </a>
+        <a class="btn-ghost-sm" href="./buy.html">兑换 / 通行证</a>
+        <a class="btn-sm" id="navDownloadBtn" href="#top">免费下载</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="notice" id="paidNotice" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      <span>支付已完成。回到桌面端或手机伴侣，你的全部典藏权益将在数秒内自动点亮。</span>
+    </div>
+
+    <!-- 第一屏：氛围营造 + 真·实时 3D 鱼缸直接试玩 + 免费下载 -->
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          <span>A LITTLE WORLD ON YOUR DESKTOP · Windows &amp; macOS</span>
+        </div>
+        <h1>让桌面，拥有一片<br><em>自己的水世界</em></h1>
+        <p class="hero-desc">一座会游动、会呼吸、安静陪伴你工作的无边框 3D 生态鱼缸。写代码与阅读时在桌角清透相伴，闲暇时放鱼儿游上屏幕，离开时化作整屏水景与大时钟。</p>
+
+        <div class="cta">
+          <a class="btn primary" id="downloadBtn" href="#">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span id="downloadBtnLabel">免费下载桌面版</span>
+          </a>
+          <a class="btn secondary" href="#worlds">
+            <span>探索全部生态场景</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="platform-switch" id="platformLinks">
+          <span>支持平台：</span>
+          <a id="dlWinLink" href="#">Windows 10/11 (.exe)</a>
+          <span>·</span>
+          <a id="dlMacArmLink" href="#">macOS Apple Silicon (.dmg)</a>
+          <span>·</span>
+          <a id="dlMacIntelLink" href="#">macOS Intel (.dmg)</a>
+        </div>
+
+        <div class="meta" id="downloadMeta">基础版永久免费 · 零广告零捆绑 · 全屏游戏/办公自动节能</div>
+
+        <div class="trust-row">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg>
+            无框透明点击直穿
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+            跃出鱼缸桌面漫游
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            番茄专注与自然白噪音
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            异地双人同缸共养
+          </span>
+        </div>
+      </div>
+
+      <div class="showcase">
+        <div class="showcase-frame" id="heroStageFrame">
+          <div class="showcase-bar">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span class="showcase-label" id="heroLabel">原生溪流 · 实时 3D 互动体验缸</span>
+            <span class="showcase-tag live-pill" id="heroBadge">点击水面即可喂鱼</span>
+          </div>
+          <div class="showcase-stage" id="heroStage">
+            <img id="heroImg" alt="桌面生态 3D 实时水景" width="960" height="824">
+            <canvas id="heroCanvas" aria-label="实时 3D 互动鱼缸"></canvas>
+            <div class="stage-float-tip" id="stageTip">轻点水面撒鱼粮 · 敲玻璃唤鱼</div>
+          </div>
+          <div class="play-bar">
+            <button type="button" class="play-btn" id="heroFeedBtn">撒一把鱼粮</button>
+            <button type="button" class="play-btn" id="heroPokeBtn">逗一下小鱼</button>
+            <div class="play-engrave">
+              <input type="text" id="heroPlaqueInput" maxlength="24" value="STAY CHILL | 2026" aria-label="在鱼缸玻璃试刻文字" placeholder="输入玻璃刻字…">
+            </div>
+          </div>
+        </div>
+        <div class="shot-tabs" id="heroTabs" aria-label="切换实时 3D 生态世界"></div>
+      </div>
+    </section>
+
+    <!-- 第二屏：九种生态世界（艺术收藏品级留白展示，零碎价签全撤） -->
+    <section id="worlds" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 · NINE LIVING WORLDS</div>
+          <h2>九座微缩生态世界</h2>
+          <p class="lead" id="themesLead">从青龙石摇曳水草的原生山涧、静谧枯山水苔庭，到发光海葵珊瑚礁与极简霓虹线稿。点击任意世界即可在上方 3D 鱼缸中实时预览。</p>
+        </div>
+        <div class="seg-filter" id="themeFilter" role="tablist" aria-label="筛选造景系列">
+          <button type="button" class="on" data-filter="all">全部世界 (9)</button>
+          <button type="button" data-filter="realistic">自然水景 (4)</button>
+          <button type="button" data-filter="cartoon">潮玩微景 (4)</button>
+          <button type="button" data-filter="neon">霓虹光绘 (1)</button>
+        </div>
+      </div>
+      <div class="grid three world-grid" id="themeGrid"></div>
+    </section>
+
+    <!-- 第三屏：四大桌面形态（与普通动态壁纸拉开代差的核心卖点） -->
+    <section id="modes" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 · FOUR SPATIAL FORMS</div>
+          <h2>不只躲在壁纸背后，更能游到你的手边</h2>
+          <p class="lead">传统动态壁纸一打开浏览器或办公窗口就会被彻底挡住；DeskOasis 独创四种空间形态，在专注办公、摸鱼放空与离开工位之间自然切换。</p>
+        </div>
+      </div>
+
+      <div class="mode-hero-card">
+        <div class="mode-hero-media">
+          <img id="modeRoamImg" alt="主鱼跃出鱼缸在电脑桌面漫游" loading="lazy">
+        </div>
+        <div class="mode-hero-copy">
+          <span class="mode-chip">核心差异化 · 桌面与多屏漫游</span>
+          <h3>拖到屏幕边缘，放鱼儿游进你的桌面</h3>
+          <p>把鱼缸轻轻拖向屏幕边缘，主鱼便会跃出水晶缸，在代码编辑器、文档或多台显示器之间自在巡游。默认开启<strong>光标靠近自动温柔让路</strong>，完全不遮挡鼠标点击与网页滚轮；想收回时一点边缘水滴浮标即刻跃回缸中。</p>
+          <ul class="mode-points">
+            <li>鱼身大小支持 <code>1/16</code> 至 <code>1/2</code> 屏宽无级调节</li>
+            <li>连接双屏或三屏显示器时，小鱼可无缝跨屏远游</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid two mode-sub-grid">
+        <article class="card mode-visual-card">
+          <div class="mode-sub-media">
+            <img id="modeWallpaperImg" alt="零黑边满幅 3D 桌面动态壁纸" loading="lazy">
+          </div>
+          <div class="mode-sub-body">
+            <span class="mode-chip">零黑边满幅 · 动态水景壁纸</span>
+            <h3>把整张桌面变成清透水底世界</h3>
+            <p>1:1 光学长焦无损铺满任意比例屏幕，静静运行在桌面图标后方。内置智能省电引擎：当你打开全屏游戏、看视频或使用笔记本电池时自动降帧休眠，几乎不占性能。</p>
+          </div>
+        </article>
+
+        <article class="card mode-visual-card">
+          <div class="mode-sub-media">
+            <img id="modeScreensaverImg" alt="大时钟水景安全锁屏屏保" loading="lazy">
+          </div>
+          <div class="mode-sub-body">
+            <span class="mode-chip">沉浸小憩 · 大时钟安全锁屏</span>
+            <h3>离开工位时的一方静谧水景时计</h3>
+            <p>双击鱼缸或键鼠闲置达到设定时长，自动展开全屏沉浸水景与极简大时钟；支持连接系统指纹、Windows Hello / Touch ID 或密码验证解锁，安心起身去接一杯咖啡。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 第四屏：11 款精雕鱼类图鉴、器物镌刻与异地双人共养 -->
+    <section id="creatures" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 · LIVING CREATURES &amp; PERSONAL CRAFT</div>
+          <h2>有名字、有脾气的生命，与刻上你印记的鱼缸</h2>
+          <p class="lead">每一条主鱼都可以拥有专属名字与日常小状态；你还可以挑选奇遇收集来的微景摆件放进缸底，或在超白玻璃上蚀刻纪念字句。</p>
+        </div>
+      </div>
+
+      <div class="grid four fish-grid" id="skinGrid"></div>
+
+      <div class="grid two craft-grid">
+        <article class="card craft-card">
+          <div class="craft-media">
+            <img id="plaqueShowcaseImg" alt="7 款光学玻璃镌刻与立体磁吸小牌实拍" loading="lazy">
+          </div>
+          <div class="craft-body">
+            <span class="mode-chip">器物级私人定制</span>
+            <h3>玻璃着色器镌刻 &amp; 三维磁吸小牌</h3>
+            <p>拒绝廉价贴图。酸蚀磨砂、水晶深雕、金箔填刻与导光内雕直接刻入超白玻璃本体，折射背后摇曳的水草光影；更有窑变珐琅字块、黄铜铆钉陶瓷徽章与手写棉浆便签吸于缸外。</p>
+          </div>
+        </article>
+
+        <article class="card craft-card companion-story">
+          <div class="craft-body">
+            <span class="mode-chip">专注心流 &amp; 温暖轻社交</span>
+            <h3>番茄白噪音陪伴，与重要的人异地同养一缸鱼</h3>
+            <div class="story-items">
+              <div class="story-item">
+                <b>番茄专注钟 &amp; 纯本地合成白噪音</b>
+                <p>内置潺潺溪流、细雨落水、缸内气泡与深海冥想 4 种零流量环境音；鱼缸上方还会随你所在城市的真实晴雨雪雾同步变幻微气候，专注结束后漂来奇遇漂流瓶解锁水晶虾、小海龟与水下石灯。</p>
+              </div>
+              <div class="story-item">
+                <b>异地双人常驻共养 &amp; 跨屏幕串门</b>
+                <p>与对象或挚友绑定「双人共养鱼缸」，两人的主鱼便会常驻同一片水景彼此依偎；也可以随时派小鱼游进好友的电脑屏幕串门，轻点鱼身互发 24 小时自然消散的 20 字轻水泡。</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 第五屏：免费版 vs PRO 终身典藏通行证（先心动体验，最后透明对比） -->
+    <section id="editions" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 · FREE FOREVER OR LIFETIME PRO</div>
+          <h2>先免费拥有，喜欢再终身典藏</h2>
+          <p class="lead">没有按月扣费的订阅制，也不卖数值道具。软件内所有 PRO 生态场景与鱼类均可先免费实机试看 15 秒，全部进阶桌面形态每天均可免费体验 20 分钟。</p>
+        </div>
+      </div>
+
+      <div class="edition-grid">
+        <article class="card edition-card starter">
+          <div class="ed-head">
+            <div>
+              <span class="ed-tag">STARTER</span>
+              <h3>基础版</h3>
+            </div>
+            <div class="ed-price">
+              <b>免费</b>
+              <span>永久使用</span>
+            </div>
+          </div>
+          <p class="ed-lead">完整拥有高画质无框 3D 桌面鱼缸、专注工具与好友共养陪伴。</p>
+          <ul class="ed-list">
+            <li><b>3 座永久免费生态世界</b>：原生溪流、幻彩珍珠礁、霓虹光绘（含 5 种发光生物）</li>
+            <li><b>2 款永久免费精雕主鱼</b>：丹霞琉金、珊瑚小丑鱼（支持自定义起名）</li>
+            <li><b>伴游微生态与奇遇收集</b>：水晶红虾、霓虹灯鱼与漂流瓶零氪打捞摆件</li>
+            <li><b>基础器物刻字</b>：酸蚀磨砂玻璃镌刻 &amp; 珐琅磁吸字牌</li>
+            <li><b>全部进阶形态每日畅玩</b>：桌面漫游、动态壁纸、大时钟锁屏、多屏与轻成长（每日各享 20 分钟免费体验）</li>
+            <li><b>完整专注与社交</b>：番茄钟、4 种本地白噪音、实时天气微气候、桌搭拍照出片、双人共养与好友串门</li>
+          </ul>
+          <div class="ed-foot">
+            <a class="btn secondary full" id="starterDlBtn" href="#top">免费下载开始体验</a>
+          </div>
+        </article>
+
+        <article class="card edition-card pro" id="proEditionCard">
+          <div class="ed-head">
+            <div>
+              <span class="ed-tag pro">PRO LIFETIME PASS</span>
+              <h3>PRO 终身典藏通行证</h3>
+            </div>
+            <div class="ed-price">
+              <b id="proPriceText">¥15</b>
+              <span id="proSaveText">一次买断 · 终身有效</span>
+            </div>
+          </div>
+          <p class="ed-lead">解锁全部艺术微景观、稀有锦鳞图鉴、全天候桌面形态与全工艺自由镌刻。已购任意单品自动按比例抵扣差价。</p>
+          <ul class="ed-list">
+            <li><b>全部 9 座 3D 微缩生态世界</b>（解锁纪念碑云城、极光星环、京都苔庭、禅意枯山、深海珊瑚、落樱浅溪）</li>
+            <li><b>全部 11 款精雕主鱼图鉴</b>（解锁奶油河豚、薄荷幼鲸、昭和三色锦鲤、月光蝶尾、黑金兰寿、绯樱透明鳞等）</li>
+            <li><b>桌面漫游 &amp; 多屏跨屏畅游</b> 永久不限时</li>
+            <li><b>零黑边满幅动态壁纸 &amp; 大时钟安全锁屏</b> 永久不限时（支持自定义闲置自动锁屏）</li>
+            <li><b>主鱼治愈轻成长</b> 永久不限时（完整成长阶段、灵动光晕与体型锁定）</li>
+            <li><b>全 7 款镌刻与磁吸工艺自由定制</b>（水晶深雕 / 金箔填刻 / 导光内雕 / 陶瓷徽章 / 手写便签 + 自由定位缩放、专色、竖排与侧面玻璃刻字）</li>
+          </ul>
+          <div class="ed-foot dual">
+            <a class="btn primary full" href="./buy.html">开通 PRO / 兑换码激活</a>
+            <a class="btn secondary" id="proTryDlBtn" href="#top">先下载免费试看</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 结尾：常见问答、隐私承诺与售后 -->
+    <section id="faq" class="sec">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">05 · FAQ &amp; PRIVACY</div>
+          <h2>常见问答与安心保障</h2>
+        </div>
+      </div>
+      <div class="grid three">
+        <div class="card info-card">
+          <h3>购买前可以先在自己电脑上试看效果吗？</h3>
+          <p>当然可以。下载免费版后，所有未解锁的 PRO 造景与鱼类都能直接在你的桌面上<strong>免费实机试看 15 秒</strong>；桌面漫游、动态壁纸、锁屏屏保等进阶形态每天也都有 20 分钟免费时长，真正喜欢再解锁。</p>
+        </div>
+        <div class="card info-card">
+          <h3>一直开着会影响办公打字或玩大型游戏吗？</h3>
+          <p>不会。鱼缸周围透明像素完全点击穿透，漫游小鱼默认遇到鼠标自动避让；内置智能省电引擎会在检测到全屏游戏/视频或笔记本低电量时自动降帧休眠，静默陪伴零负担。</p>
+        </div>
+        <div class="card info-card">
+          <h3>重装系统或换了新电脑 / Mac 怎么找回 PRO？</h3>
+          <p>一次买断，跨端通用。在软件「设置与账号」中一键复制你的专属<strong>换机恢复码</strong>保存好，在任何新 Windows 电脑、Mac 或 iOS 客户端粘贴导入，即可瞬时无损找回全部权益（好友水泡聊天仅内存转发 24h 销毁，严格保护隐私）。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="./icons/mark.svg" alt="" width="20" height="20">
+        <span>© <span id="year"></span> 北京创节软优科技有限公司 · 桌面生态 DeskOasis</span>
+      </div>
+      <div class="footer-links">
+        <a href="./about.html">关于我们</a>
+        <span class="dot-sep">·</span>
+        <a href="./services.html">产品与服务</a>
+        <span class="dot-sep">·</span>
+        <a href="./buy.html">在线购买与兑换</a>
+        <span class="dot-sep">·</span>
+        <a href="./contact.html">联系我们</a>
+        <span class="dot-sep">·</span>
+        <a href="/terms.html">用户协议</a>
+        <span class="dot-sep">·</span>
+        <a href="/privacy.html">隐私政策</a>
+        <span class="dot-sep">·</span>
+        <a href="/support.html">技术支持</a>
+        <span class="dot-sep">·</span>
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2025150991号-1</a>
+        <span class="dot-sep">·</span>
+        <a id="repoLink" target="_blank" rel="noopener">GitHub Releases</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

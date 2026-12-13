@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生态画册 · 桌面生态</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%;
+      background: transparent;
+      font-family: var(--oasis-font);
+      color: var(--fg);
+      overflow: hidden;
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      width: 100%; height: 100%;
+      border-radius: 20px;
+      background:
+        radial-gradient(85% 60% at 15% 0%, rgba(94, 234, 212, 0.14) 0%, transparent 62%),
+        radial-gradient(75% 55% at 92% 100%, rgba(56, 189, 248, 0.12) 0%, transparent 65%),
+        var(--bg);
+      backdrop-filter: blur(28px) saturate(145%);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-shell);
+      display: flex;
+      overflow: hidden;
+      transition: background 0.22s ease, color 0.18s ease;
+    }
+
+    /* 左侧清透水景导航栏（仅 4 个核心主入口） */
+    .sidebar {
+      width: 176px;
+      flex: none;
+      background: var(--bg-subtle);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px 14px;
+      gap: 6px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 2px 8px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      -webkit-app-region: drag;
+    }
+    .brand-mark {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .brand img { width: 18px; height: 18px; display: block; }
+    .brand-txt {
+      font-size: 14px;
+      font-weight: 680;
+      letter-spacing: -0.015em;
+      color: var(--fg);
+    }
+
+    .nav {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+      padding-top: 8px;
+    }
+    .nav-btn {
+      position: relative;
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 10.5px 12px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 520;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+      background: var(--card);
+      color: var(--fg);
+    }
+    .nav-btn.on {
+      background: var(--card-elevated);
+      border-color: var(--border-strong);
+      color: var(--fg);
+      font-weight: 650;
+      box-shadow: var(--shadow-card);
+    }
+    .nav-btn.on::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 10px;
+      bottom: 10px;
+      width: 3px;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+    .nav-btn svg {
+      width: 16px; height: 16px;
+      stroke: currentColor; stroke-width: 1.75; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+      flex: none; opacity: 0.78;
+    }
+    .nav-btn.on svg { opacity: 1; color: var(--primary); }
+
+    .nav-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      margin-left: auto;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+
+    .side-foot {
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pro-pill {
+      width: 100%;
+      border: 1px solid var(--brass-border);
+      border-radius: 11px;
+      padding: 9.5px 11px;
+      background: var(--brass-bg);
+      color: var(--brass-bright);
+      font-size: 12.5px;
+      font-weight: 640;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .pro-pill:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .pro-pill svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; stroke-width: 1.8; fill: none;
+      flex: none;
+    }
+    .pro-pill span { flex: 1; text-align: left; }
+
+    /* 右侧主画册区 */
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      height: 56px;
+      flex: none;
+      padding: 0 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      -webkit-app-region: drag;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+    .topbar h1 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--fg);
+      letter-spacing: -0.015em;
+      flex: none;
+    }
+    .topbar-sub {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      -webkit-app-region: no-drag;
+    }
+    .toast-pill {
+      font-size: 11.5px;
+      font-weight: 560;
+      color: var(--primary);
+      background: var(--card-elevated);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 999px;
+      max-width: 230px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .toast-pill:empty { display: none; }
+    .toast-pill.bad {
+      color: var(--danger);
+      border-color: rgba(220, 76, 70, 0.32);
+    }
+
+    .icon-top-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg-secondary);
+      font-size: 12px;
+      font-weight: 560;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+    .icon-top-btn:hover, .icon-top-btn.on {
+      background: var(--card-elevated);
+      border-color: var(--border-strong);
+      color: var(--fg);
+    }
+    .icon-top-btn.on {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .icon-top-btn svg {
+      width: 14px; height: 14px;
+      stroke: currentColor; stroke-width: 1.8; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .close-btn {
+      width: 30px;
+      padding: 0;
+    }
+
+    /* 内容滚动区：大留白呼吸感 */
+    .body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .body::-webkit-scrollbar { width: 6px; }
+    .body::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 99px;
+    }
+
+    /* 分段胶囊栏 */
+    .seg-bar {
+      display: inline-flex;
+      align-self: flex-start;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 11px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+    }
+    .seg-tab {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 6px 13px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 550;
+      transition: all 0.14s ease;
+    }
+    .seg-tab:hover { color: var(--fg); }
+    .seg-tab.on {
+      background: var(--card-elevated);
+      border-color: var(--border);
+      color: var(--fg);
+      font-weight: 650;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    .seg-tab.locked::after {
+      content: " PRO";
+      font-size: 9.5px;
+      opacity: 0.72;
+      color: var(--brass);
+    }
+
+    /* 通用卡片与网格 */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 660;
+      color: var(--fg);
+    }
+    .card-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* 画廊卡片（3 列艺术藏品感） */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+    }
+    .g-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .g-card.clickable { cursor: pointer; }
+    .g-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+    .g-card.on {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1.5px var(--ring), var(--shadow-card);
+    }
+    .g-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      object-fit: cover;
+      background: #091b24;
+      display: block;
+    }
+    .g-body {
+      padding: 11px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .g-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .g-name {
+      font-size: 13px;
+      font-weight: 660;
+      color: var(--fg);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .g-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: var(--bg-well);
+      color: var(--muted);
+      flex: none;
+    }
+    .g-tag.on {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--live);
+    }
+    .g-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+    .g-acts {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .g-acts .btn { flex: 1; padding: 5.5px 8px; font-size: 11.5px; }
+
+    /* 主鱼宠物档案横幅（Pebble Reef 起名与日常状态） */
+    .pet-banner {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: var(--card-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+    .pet-avatar {
+      width: 84px; height: 54px;
+      border-radius: 11px;
+      object-fit: cover;
+      background: #091b24;
+      border: 1px solid var(--border);
+      flex: none;
+    }
+    .pet-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .pet-mood {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--mineral);
+      font-weight: 560;
+    }
+    .pet-bar {
+      height: 5px;
+      border-radius: 99px;
+      background: var(--bg-well);
+      overflow: hidden;
+      max-width: 220px;
+    }
+    .pet-bar > i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #14b8a6, #38bdf8);
+    }
+
+    /* 7 款镌刻与磁吸小牌样片快捷卡 */
+    .craft-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .craft-chip {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 6px;
+      background: var(--bg-well);
+      color: var(--fg-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .craft-chip:hover { border-color: var(--border-strong); background: var(--card-elevated); }
+    .craft-chip.on {
+      border-color: var(--primary);
+      background: var(--card-elevated);
+      color: var(--fg);
+      box-shadow: 0 0 0 1.5px var(--ring);
+    }
+    .craft-chip b { font-size: 11.5px; font-weight: 650; }
+    .craft-chip span { font-size: 10px; color: var(--muted); }
+
+    /* 桌面三大形态实景视觉卡 */
+    .mode-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .mode-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      background: #081820;
+      border-bottom: 1px solid var(--border);
+    }
+    .mode-inner {
+      padding: 13px 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    /* 按钮与简洁开关芯片 */
+    .btn {
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 7px 13px;
+      background: var(--card-elevated);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      border-color: var(--primary);
+    }
+    .btn.pri {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn.bad {
+      color: var(--danger);
+      border-color: rgba(220, 76, 70, 0.3);
+      background: rgba(220, 76, 70, 0.08);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .chip-btn {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      background: var(--bg-well);
+      color: var(--fg-secondary);
+      font-size: 12px;
+      font-weight: 540;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .chip-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      color: var(--fg);
+    }
+    .chip-btn.on {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 640;
+    }
+
+    .toggle-row {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8.5px 12px;
+      background: var(--bg-well);
+      color: var(--fg-secondary);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .toggle-row:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      color: var(--fg);
+    }
+    .toggle-row.on {
+      background: var(--card-elevated);
+      border-color: var(--border-strong);
+      color: var(--fg);
+    }
+    .toggle-val {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      font-variant-numeric: tabular-nums;
+      flex: none;
+    }
+    .toggle-row.on .toggle-val {
+      color: var(--live);
+      border-color: rgba(22, 163, 74, 0.28);
+      font-weight: 620;
+    }
+
+    .seg-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 3.5px;
+      border-radius: 10px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+    }
+    .seg-4 button {
+      border: none;
+      border-radius: 7px;
+      padding: 6px 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 560;
+    }
+    .seg-4 button.on {
+      background: var(--card-elevated);
+      color: var(--fg);
+      font-weight: 660;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .slider-item { display: flex; flex-direction: column; gap: 4px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--fg-secondary);
+    }
+    .slider-head span:last-child {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 7px 11px;
+      background: var(--card-elevated);
+      color: var(--fg);
+      font-size: 12.5px;
+      outline: none;
+      user-select: text;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+    textarea { width: 100%; min-height: 84px; resize: none; line-height: 1.55; }
+
+    .pomo-clock {
+      font-size: 40px;
+      font-weight: 300;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      text-align: center;
+      padding: 6px 0 2px;
+    }
+
+    .code-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fg);
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      padding: 4.5px 10px;
+      border-radius: 8px;
+      user-select: text;
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--subtle); flex: none; }
+    .dot.on { background: var(--live); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16); }
+
+    .msg-log {
+      max-height: 96px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--bg-well);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--fg-secondary);
+    }
+    .qr-box {
+      padding: 12px;
+      border-radius: 14px;
+      background: #ffffff;
+      align-self: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    .qr-box img { display: block; width: 164px; height: 164px; }
+
+    details.more-box > summary {
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      list-style: none;
+      padding: 4px 0;
+    }
+    details.more-box > summary::-webkit-details-marker { display: none; }
+    details.more-box[open] > summary { margin-bottom: 8px; color: var(--fg); font-weight: 600; }
+  </style>
+  <script type="module" crossorigin src="./assets/console-RgYN_Dig.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="./assets/catalog-zvLgCeLp.js">
+  <link rel="modulepreload" crossorigin href="./assets/mode-screensaver-Cbz4L2t3.js">
+  <link rel="stylesheet" crossorigin href="./assets/tokens-CwuCbTOI.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark"><img src="./icons/mark.svg" alt=""></span>
+        <span class="brand-txt">桌面生态</span>
+      </div>
+      <nav class="nav" id="nav">
+        <button class="nav-btn on" data-tab="look">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 14c3-2 6 2 9 0s6-2 9 0"/><circle cx="8.5" cy="9" r="1.3"/></svg>
+          生态画廊
+        </button>
+        <button class="nav-btn" data-tab="screen">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2.5"/><path d="M8 21h8M12 17v4"/></svg>
+          桌面形态
+        </button>
+        <button class="nav-btn" data-tab="focus">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          专注小憩
+        </button>
+        <button class="nav-btn" data-tab="friends">
+          <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          共养串门
+          <span class="nav-dot" id="reqDot" hidden></span>
+        </button>
+      </nav>
+      <div class="side-foot">
+        <button class="pro-pill" id="proSideBtn">
+          <svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9Z"/><path d="M2 9h20"/></svg>
+          <span id="proSideTxt">升级 PRO 典藏</span>
+        </button>
+      </div>
+    </aside>
+
+    <section class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="pageTitle">生态画廊</h1>
+          <span class="topbar-sub" id="pageSub">挑选水世界、照顾主鱼与玻璃刻字</span>
+        </div>
+        <div class="topbar-right">
+          <span class="toast-pill" id="toastPill"></span>
+          <button class="icon-top-btn" id="themeToggleBtn" title="切换昼光水雾 / 深海蓝珀外观">
+            <span id="themeToggleLbl">深海</span>
+          </button>
+          <button class="icon-top-btn" id="gearBtn" title="设置、手机扫码、账号与反馈">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            <span>设置</span>
+          </button>
+          <button class="icon-top-btn close-btn" id="closeBtn" title="关闭" aria-label="关闭">
+            <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </header>
+      <main class="body" id="body"></main>
+    </section>
+  </div>
+
+</body>
+</html>
