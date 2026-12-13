@@ -1,251 +1,62 @@
 <div align="center">
 
-<br />
-
-<img src="./assets/mark.svg" alt="DeskOasis" width="72" height="72" />
+<img src="./assets/mark.svg" alt="DeskOasis" width="64" height="64" />
 
 # DeskOasis · 桌面生态
 
-**把一座会呼吸的无边框 3D 微景观鱼缸，安静摆在你的电脑桌面上**
+无边框透明 3D 桌面鱼缸 · Windows / macOS
 
-[![Latest Release](https://img.shields.io/github/v/release/happybear1015/desk-oasis?style=flat-square&labelColor=09090b&color=38bdf8&label=Release)](https://github.com/happybear1015/desk-oasis/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/happybear1015/desk-oasis/total?style=flat-square&labelColor=09090b&color=818cf8&label=Downloads)](https://github.com/happybear1015/desk-oasis/releases)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%2F11%20%C2%B7%20macOS%2011%2B-18181b?style=flat-square&labelColor=09090b)](#下载与安装)
-[![Edition](https://img.shields.io/badge/Starter-Free%20Forever-10b981?style=flat-square&labelColor=09090b)](#版本与权益)
+[![Latest Release](https://img.shields.io/github/v/release/happybear1015/desk-oasis?style=flat-square&labelColor=0c1f29&color=5eead4&label=Release)](https://github.com/happybear1015/desk-oasis/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/happybear1015/desk-oasis/total?style=flat-square&labelColor=0c1f29&color=7dd3fc&label=Downloads)](https://github.com/happybear1015/desk-oasis/releases)
+[![Platform](https://img.shields.io/badge/Windows%2010%2F11%20%C2%B7%20macOS%2011%2B-0c1f29?style=flat-square)](#下载)
 
-<br />
+<img src="./assets/theme-stream.png" alt="DeskOasis" width="640" />
 
-### [国内高速直连下载（官网推荐）](https://oasis.goodtools.top) &nbsp;·&nbsp; [GitHub Releases 下载（Windows / macOS）](https://github.com/happybear1015/desk-oasis/releases/latest)
-
-<sub>支持 Windows 10/11 与 macOS 11+（Apple Silicon / Intel 双架构签名公证） · 零广告零捆绑</sub>
-
-<br />
-
-<img src="./assets/theme-stream.png" alt="DeskOasis 3D 实机渲染" width="760" />
-
-<br />
-
-[下载与安装](#下载与安装) &nbsp;·&nbsp;
-[9 套 3D 微景观](#9-套-3d-微景观鱼缸) &nbsp;·&nbsp;
-[11 款精雕主鱼](#11-款精雕主鱼图鉴) &nbsp;·&nbsp;
-[玻璃镌刻与磁吸小牌](#专属玻璃镌刻与立体磁吸小牌) &nbsp;·&nbsp;
-[漫游壁纸与锁屏屏保](#桌面形态与进阶体验) &nbsp;·&nbsp;
-[专注氛围与微生态](#伴游微生态与专注氛围工作台) &nbsp;·&nbsp;
-[双人共养与跨端伴侣](#好友串门与跨端伴侣)
-
-<br />
+**[官网在线试玩 3D 鱼缸 →](https://oasis.goodtools.top)**
 
 </div>
 
----
+## 下载
 
-## 下载与安装
+从 [Releases](https://github.com/happybear1015/desk-oasis/releases/latest) 下载对应安装包（国内用户也可在 [官网](https://oasis.goodtools.top) 高速直连下载）：
 
-| 平台 | 安装包 | 安装说明 |
+| 系统 | 文件 | 说明 |
 | :--- | :--- | :--- |
-| **Windows 10 / 11（64 位）** | `DeskOasis-Setup-*.exe` | 标准 NSIS 安装向导（支持自选安装目录）；首次运行如遇 Windows SmartScreen 提示，点击「更多信息 → 仍要运行」即可 |
-| **macOS 11+（Apple Silicon M 系列）** | `DeskOasis-*-arm64.dmg` | Apple Developer ID 正式签名 + Apple Notary 公证，拖入 `Applications` 即可使用 |
-| **macOS 11+（Intel 芯片）** | `DeskOasis-*-x64.dmg` | 同上，已完整签名与装订公证票据；两端功能与账号权益完全互通 |
-| **手机 / 平板伴侣** | 免装扫码 / iOS 客户端 | 电脑端打开「鱼缸控制台 → 手机伴侣」局域网扫码即连画中画悬浮鱼缸；支持恢复码跨设备同步权益 |
+| Windows 10 / 11（64 位） | `DeskOasis-Setup-x.y.z.exe` | 安装向导，可自选目录。SmartScreen 提示时点「更多信息 → 仍要运行」 |
+| macOS 11+ · Apple Silicon | `DeskOasis-x.y.z-arm64.dmg` | Developer ID 签名 + Apple 公证 |
+| macOS 11+ · Intel | `DeskOasis-x.y.z-x64.dmg` | 同上 |
 
----
+软件内置自动更新，安装包下载后会校验 SHA-256，下载源仅限官方域名与 GitHub。
 
-## 设计与体验亮点
+## 功能概览
 
-- **超白无框玻璃与点击穿透**：无标题栏、不占任务栏，透明区域直接穿透点击背后的代码编辑器或文档；支持光线亮度与窗口透明度无级滑块调节，按 `Ctrl + Alt + M` 一键隐身。
-- **自然水景 · 潮玩微景 · 霓虹光绘三大系列**：内置 **9 套** 3D 立体微景观与 **11 款**高细分曲面丝绸鱼鳍主鱼（其中 **原生溪流**、**幻彩珍珠礁**、**霓虹光绘** 3 套造景与 **丹霞琉金**、**珊瑚小丑鱼** 2 款主鱼永久免费内置）。
-- **一缸一主鱼代表你自己**：平时鱼缸内由 1 条主鱼与灵动伴游群组成；放鱼到桌面漫游、绑定双人共养或去好友桌面串门时，均由你的专属主鱼实时同步出镜。
-- **黑曜石光学玻璃「鱼缸控制台」**：右键鱼缸或系统托盘即可呼出独立控制台，将造景鱼皮、伴游微生态、专属玻璃镌刻、番茄专注白噪音、实时天气微气候、双人共养串门、桌搭出片与个人中心一站式收纳，平时安静陪伴零打扰。
-
----
-
-## 9 套 3D 微景观鱼缸
-
-### 霓虹光绘系列（1 套 · 免费内置）
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="./assets/theme-neon.png" alt="霓虹光绘" width="100%" /><br />
-      <b>霓虹光绘</b> · <code>免费内置</code><br />
-      <sub>黑晶方缸 · 极简霓虹线稿 · 主角可换小鱼 / 海马 / 螃蟹 / 水母 / 海龟</sub>
-    </td>
-    <td align="center" width="50%">
-      <sub>切到「霓虹光绘」后，可在「鱼缸控制台 → 造景与生态」自由切换 5 种发光线稿主角。<br /><br />不影响好友在其他造景下看到的写实/潮玩鱼皮；好友来霓虹缸串门时也会自动变成各自选定的线稿生物。</sub>
-    </td>
-  </tr>
-</table>
-
-### 自然生态水景系列（4 套）
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="./assets/theme-stream.png" alt="原生溪流" width="100%" /><br />
-      <b>原生溪流</b> · <code>免费内置</code><br />
-      <sub>超白水晶缸 · 青龙石岩脉与杜鹃根沉木 · 宫廷水草与河床碎石</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="./assets/theme-zen.png" alt="禅意枯山" width="100%" /><br />
-      <b>禅意枯山</b> · <code>单品 / PRO</code><br />
-      <sub>冷冽山影水色 · 苍劲青竹与玄武暗岩 · 水下青苔石灯</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="./assets/theme-coral.png" alt="深海珊瑚" width="100%" /><br />
-      <b>深海珊瑚</b> · <code>单品 / PRO</code><br />
-      <sub>深海蔚蓝丁达尔光束 · 鹿角珊瑚礁群 · 微光摇曳海葵</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="./assets/theme-sakura.png" alt="落樱浅溪" width="100%" /><br />
-      <b>落樱浅溪</b> · <code>单品 / PRO</code><br />
-      <sub>温润春溪水色 · 水下盛放绯樱枝 · 随波飘落花瓣</sub>
-    </td>
-  </tr>
-</table>
-
-### 潮玩艺术微景系列（4 套）
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="./assets/theme-candy.png" alt="幻彩珍珠礁" width="100%" /><br />
-      <b>幻彩珍珠礁</b> · <code>免费内置</code><br />
-      <sub>磨砂琉璃珊瑚礁丘 · 珠光扇贝与柔光海珍珠 · 双色琉璃拱桥</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="./assets/theme-castle.png" alt="纪念碑云城" width="100%" /><br />
-      <b>纪念碑云城</b> · <code>单品 / PRO</code><br />
-      <sub>澄澈天青水光 · 极简几何拱门与暖光尖塔 · 连廊高架水桥</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="50%">
-      <img src="./assets/theme-starry.png" alt="极光星环" width="100%" /><br />
-      <b>极光星环</b> · <code>单品 / PRO</code><br />
-      <sub>深空靛紫流光 · 弦月浮雕与双环行星 · 透光极光晶簇</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="./assets/theme-matcha.png" alt="京都苔庭" width="100%" /><br />
-      <b>京都苔庭</b> · <code>单品 / PRO</code><br />
-      <sub>清透抹茶苔山 · 弧形太鼓木桥 · 白砂卵石与浮水睡莲</sub>
-    </td>
-  </tr>
-</table>
-
----
-
-## 11 款精雕主鱼图鉴
-
-在 **「鱼缸控制台 → 造景与生态 → 精雕主鱼皮肤」** 即可免费实机试穿 **15 秒** 或一键换装：
-
-| 系列 | 主鱼名称 | 视觉特征 | 获取方式 |
-| :--- | :--- | :--- | :--- |
-| **自然锦鳞** | **丹霞琉金** | 朱红与素白渐变，飘逸双叶长纱尾 | **免费内置** |
-| **自然锦鳞** | **昭和三色锦鲤** | 瓷白底鳞配绯红丹顶与丝绒墨斑 | 单品 / PRO 全解锁 |
-| **自然锦鳞** | **月光蝶尾** | 冰透银白鱼身配流金丝绸宽幅蝶尾 | 单品 / PRO 全解锁 |
-| **自然锦鳞** | **黑金兰寿** | 玄黑丝绒背脊与古铜鎏金圆润腹鳞 | 单品 / PRO 全解锁 |
-| **自然锦鳞** | **绯樱透明鳞** | 粉白半透珠光鳞片点缀樱瓣散斑 | 单品 / PRO 全解锁 |
-| **潮玩造型** | **珊瑚小丑鱼** | 暖橘瓷白三道纹带，圆润灵动 | **免费内置** |
-| **潮玩造型** | **奶油河豚** | 饱满奶黄圆团造型与透亮轻扇薄鳍 | 单品 / PRO 全解锁 |
-| **潮玩造型** | **桃粉琉璃鱼** | 蜜桃粉雾渐变配柔焦丝绸长尾 | 单品 / PRO 全解锁 |
-| **潮玩造型** | **星海蓝灵** | 晴空钴蓝鱼身配流金星芒长纱鳍 | 单品 / PRO 全解锁 |
-| **潮玩造型** | **薄荷幼鲸** | 冰川薄荷蓝与水平舒展幼鲸尾翼 | 单品 / PRO 全解锁 |
-| **潮玩造型** | **暮紫星羽** | 鸢尾暮紫渐变配柔光宽幅羽尾 | 单品 / PRO 全解锁 |
-
----
-
-## 专属玻璃镌刻与立体磁吸小牌
-
-在鱼缸玻璃上刻下你的座右铭、纪念日或桌搭编号（最多 32 字，支持用 `|` 分隔主行与副标题）：
-
-<div align="center">
-  <img src="./assets/plaque-preview.png" alt="玻璃镌刻与立体磁吸小牌 7 款物理材质实机对照" width="760" />
-</div>
-
-- **玻璃本体着色器镌刻（4 款材质）**：采用欧氏距离场 V 形切槽直接刻入超白玻璃，呈现真实水景折射与磨砂散射，无贴纸感、无生硬投影——包含 **酸蚀磨砂**（免费内置）、**水晶深雕**、**金箔填刻**、**导光内雕**。
-- **三维立体磁吸小牌（3 款器物）**：吸附于玻璃外侧的立体微缩物件——包含独立窑变瓷砖块拼字的 **珐琅字牌**（免费内置）、拉丝黄铜铆钉 **陶瓷徽章**、以及带金属磁扣的微翘棉浆 **手写便签**。
-- **排印与 PRO 自由定制**：内置经典衬线 / 现代无衬线 / 楷体 3 款字体、4 档字号与 8 方位快捷排布；升级 PRO 可解锁全部 7 款材质、自由拖拽定位、无级缩放、自选专色、竖排刻字以及左/右侧玻璃镌刻。
-
----
-
-## 桌面形态与进阶体验
-
-5 项桌面进阶功能均支持 **每日免费体验 20 分钟**，可按需单项买断或升级 PRO 终身不限时畅享：
-
-1. **桌面漫游与多屏跨屏畅游**  
-   将鱼缸拖到屏幕边缘稍停（出现漫游提示后松手），主鱼即刻跃出鱼缸，在全屏或多台显示器之间无缝巡游；支持 `1/16` 至 `1/2` 屏宽无级缩放，默认开启**鼠标靠近自动避让零打扰**，也可切换互动逗鱼模式。
-2. **无边满幅桌面动态壁纸**  
-   将 1:1 零黑边满幅 3D 水景嵌入桌面图标后方常驻运行，不遮挡任何桌面文件与快捷方式（按 `Ctrl + Alt + W` 或点击托盘即可随时切回桌面鱼缸）。
-3. **大时钟锁屏屏保**  
-   双击鱼缸、按 `Ctrl + Alt + L` 或键鼠闲置达到设定时长自动开启全屏水景大时钟（支持多屏联动遮罩），可选「仅屏保」或定时/持续锁屏，支持系统密码 / PIN / 生物识别安全验证解锁。
-4. **主鱼治愈轻成长**  
-   日常投喂与专注陪伴让主鱼自然舒展成长并点亮专属灵动光晕，同时支持随时一键锁定当前钟爱体型。
-
-<div align="center">
-  <img src="./assets/mode-roam.jpg" alt="桌面漫游与多屏畅游" width="760" />
-</div>
-
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="./assets/mode-wallpaper.jpg" alt="无边满幅桌面动态壁纸" width="100%" /><br />
-      <sub><b>桌面动态壁纸</b> · 零黑边满幅铺满桌面图标底层</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="./assets/mode-screensaver.jpg" alt="大时钟锁屏屏保" width="100%" /><br />
-      <sub><b>大时钟锁屏屏保</b> · 沉浸全屏水景时计与系统验证解锁</sub>
-    </td>
-  </tr>
-</table>
-
----
-
-## 伴游微生态与专注氛围工作台
-
-- **3D 伴游微生态与奇遇漂流瓶（零氪收集）**：内置 **水晶红虾、霓虹蓝灯鱼、迷你荧光水母、浅水小海龟** 4 种伴游生物与 **微光晶簇、暖光石灯、浮水莲灯、迷你沉船、复古潜水盔** 5 款水下微景摆件。除默认解锁项外，其余均可通过日常喂鱼或完成番茄专注触发「奇遇漂流瓶」免费打捞收集。
-- **番茄专注钟与纯本地合成白噪音**：内置极简番茄专注计时，支持 **潺潺溪流、细雨落水、缸内气泡、深海冥想** 4 种纯本地实时合成环境白噪音（零网络流量占用）与音乐律动水景反馈。
-- **当地实时天气微气候与温柔健康提醒**：可选根据当地实时天气在鱼缸上方同步呈现 **晴空暖阳、多云柔光、细雨涟漪、雷暴微闪、冬日飘雪、清透晨雾**；支持自定义久坐喝水护眼提醒与工作日贴心问候。
-- **桌搭一键出片与智能省电引擎**：支持一键导出高清透明底 PNG 桌搭贴纸或录制 10 秒 `60fps` 实机短视频；当全屏运行游戏/视频或笔记本处于低电量模式时自动智能降帧休眠。
-
----
-
-## 好友串门与跨端伴侣
-
-- **双人常驻共养鱼缸**：在 `鱼缸控制台 → 鱼友与共养` 互换好友码并绑定共养伙伴，双方主鱼即可长期常驻同一座鱼缸彼此陪伴、共同喂养。
-- **跨桌面实时串门与水泡互动**：随时派主鱼游进好友鱼缸或陪对方一起在桌面漫游，支持「看缸 / 同屏看」实时观光，以及点击鱼身发送 20 字轻水泡消息（服务端仅内存转发、24 小时自动消散不落盘）。
-- **局域网手机伴侣与跨设备权益同步**：在 `鱼缸控制台 → 手机伴侣` 扫码即连（免装 App），支持手机端画中画悬浮同款 3D 鱼缸、远程投喂擦缸与本地私密计时器；在「个人中心」保存专属恢复码，即可在 Windows、macOS 与 iOS 设备间无损找回全部已解锁权益。
-
----
-
-## 版本与权益
-
-所有付费项均支持按需单独买断，也可在 **「鱼缸控制台」** 一口价升级 **PRO 终身通行证**（已购任意单品自动按比例全额抵扣差价）：
-
-| 版本方案 | 包含权益 |
+| | |
 | :--- | :--- |
-| **基础版（永久免费）** | 原生溪流 + 幻彩珍珠礁 + 霓虹光绘（含 5 种发光线稿主角）3 套造景 · 丹霞琉金 + 珊瑚小丑鱼 2 款主鱼 · 伴游微生态与奇遇漂流瓶收集 · 酸蚀磨砂玻璃镌刻与珐琅磁吸字牌 · 锁屏屏保 / 动态壁纸 / 桌面漫游 / 多屏畅游 / 主鱼轻成长（每日各免费体验 20 分钟） · 双人共养与鱼友串门 · 番茄钟与本地白噪音 · 实时天气微气候 · 桌搭出片 · 局域网手机伴侣 |
-| **PRO 终身通行证** | 一次买断永久解锁：**全部 9 套 3D 微景观造景** + **全部 11 款精雕主鱼皮肤** + **锁屏屏保** + **桌面动态壁纸** + **桌面漫游不限时** + **多屏跨屏畅游** + **主鱼治愈轻成长** + **专属玻璃镌刻与立体磁吸小牌全 7 款工艺 / 自由定位缩放 / 自选专色 / 竖排 / 侧面玻璃镌刻** |
-| **单品按需解锁** | 任选单套 3D 造景、单款主鱼皮肤或任一桌面进阶功能独立永久买断，日后升级 PRO 自动抵扣 |
+| **四种形态** | 桌角透明鱼缸（点击穿透）· 桌面漫游（鱼游出鱼缸，支持多屏）· 满幅动态壁纸 · 大时钟锁屏屏保 |
+| **内容** | 9 套 3D 造景 · 11 款主鱼 · 4 种伴游生物 · 5 款摆件 · 玻璃镌刻与磁吸小牌 |
+| **专注** | 番茄钟 · 4 种本地合成白噪音 · 当地天气联动 · 久坐提醒 · 桌搭截图 / 10 秒视频 |
+| **社交** | 双人共养鱼缸 · 好友串门 · 20 字水泡消息（服务端仅内存中转，24h 消散） |
+| **跨端** | 局域网手机伴侣（扫码即用）· 恢复码在 Windows / macOS / iOS 间迁移权益 |
 
----
+基础版永久免费（含 3 套造景、2 款主鱼，进阶形态每日各 20 分钟）；PRO 为一次性买断。完整介绍与版本对比见 [官网](https://oasis.goodtools.top)。
 
-## 快捷操作
+## 快捷键
 
-| 操作 | 说明 |
+| 按键 | 作用 |
 | :--- | :--- |
-| **左键拖拽鱼缸** | 自由摆放桌面位置；拖至屏幕边缘稍停出现提示后松手，放主鱼进入桌面漫游 |
-| **双击鱼缸** | 快速开启全屏大时钟锁屏屏保 |
-| **左键轻点** | 敲击玻璃唤鱼互动 / 点击来访好友鱼发送水泡消息（互动漫游模式下双击小鱼或点悬浮条回鱼缸） |
-| **`Ctrl` + 鼠标滚轮** | 无级缩放桌面鱼缸尺寸或桌面漫游主鱼大小 |
-| **右键鱼缸 / 托盘图标** | 呼出快捷菜单（喂鱼、擦缸、桌面漫游、锁屏屏保、动态壁纸、打开鱼缸控制台） |
-| **`Ctrl + Alt + M`** | 全局一键隐藏 / 唤出鱼缸（老板键） |
-| **`Ctrl + Alt + L`** | 全局快捷开启大时钟锁屏屏保 |
-| **`Ctrl + Alt + W`** | 快速退出桌面动态壁纸并切回桌面鱼缸 |
+| `Ctrl + Alt + M` | 隐藏 / 显示鱼缸 |
+| `Ctrl + Alt + L` | 进入锁屏屏保 |
+| `Ctrl + Alt + W` | 退出动态壁纸 |
+| `Ctrl + 滚轮` | 缩放鱼缸或漫游鱼 |
+| 双击鱼缸 | 进入屏保 |
+| 右键鱼缸 / 托盘 | 菜单与鱼缸控制台 |
+
+## 常见问题
+
+- **占用资源吗？** 全屏游戏、视频或电池供电时自动降帧，可在设置中选择「智能 / 60 / 30 / 15 帧」。
+- **换电脑怎么恢复？** 设置与账号 → 导出恢复码，在新设备导入即可。
+- **问题反馈**：软件内「反馈」页，或在本仓库提交 [Issue](https://github.com/happybear1015/desk-oasis/issues)。
 
 ---
 
-<div align="center">
-  <sub>由北京创节软优科技有限公司研发运营 · 官方网站 <a href="https://oasis.goodtools.top">oasis.goodtools.top</a> · 如果喜欢这座安静的桌边微景观，欢迎点亮右上角 <b>Star</b> 支持</sub>
-</div>
+<div align="center"><sub>北京创节软优科技有限公司 · <a href="https://oasis.goodtools.top">oasis.goodtools.top</a></sub></div>
